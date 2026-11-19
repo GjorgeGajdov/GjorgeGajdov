@@ -1,0 +1,43 @@
+name: Refresh stats cards
+
+# Regenerates assets/languages.svg and assets/stats.svg from the public GitHub API
+# every week at midnight at the end of Sunday (and on demand from the Actions tab), and commits them only if they changed.
+on:
+  schedule:
+    - cron: "0 0 * * 1" # midnight at the end of Sunday (UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Both scheduled jobs push to the same branch; run them one after the other.
+concurrency:
+  group: repo-writes
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build stats cards
+        run: node tools/build-stats.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/languages.svg assets/stats.svg
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "chore: refresh stats cards"
+            git push
+          fi

@@ -1,0 +1,11 @@
+{
+  "name": "gjorgegajdov-profile",
+  "private": true,
+  "type": "module",
+  "description": "Local preview and asset build for the GitHub profile README",
+  "scripts": {
+    "build": "node tools/build-room.mjs && node tools/build-badges.mjs",
+    "stats": "node tools/build-stats.mjs",
+    "start": "npm run build && node tools/serve.mjs --open"
+  }
+}

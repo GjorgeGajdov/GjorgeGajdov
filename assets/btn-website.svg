@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 54" width="200" height="54" shape-rendering="crispEdges" role="img" aria-label="Website: gjorgegajdov.com">
+<style>
+.sp{fill:#fff1cf;opacity:0;animation:sp 3.2s steps(1) infinite}
+@keyframes sp{0%{opacity:0}30%{opacity:1}45%{opacity:0}}
+.bl{animation:bl 1.2s steps(1) infinite}
+@keyframes bl{0%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<path fill="#0a0a1f" d="M3 0h194v54h-194zM0 3h200v48h-200z"/><path fill="#3b3a7a" d="M6 3h188v48h-188zM3 6h194v42h-194z"/><path fill="#1b1f4d" d="M9 6h182v42h-182zM6 9h188v36h-188z"/><path fill="#2a2f6a" d="M9 6h182v3h-182z"/><path fill="#12163d" d="M9 45h182v3h-182z"/>
+<path fill="#ffb347" d="M27 15h3v3h-3zM30 15h3v3h-3zM33 15h3v3h-3zM24 18h3v3h-3zM30 18h3v3h-3zM36 18h3v3h-3zM21 21h3v3h-3zM24 21h3v3h-3zM27 21h3v3h-3zM30 21h3v3h-3zM33 21h3v3h-3zM36 21h3v3h-3zM39 21h3v3h-3zM21 24h3v3h-3zM30 24h3v3h-3zM39 24h3v3h-3zM21 27h3v3h-3zM24 27h3v3h-3zM27 27h3v3h-3zM30 27h3v3h-3zM33 27h3v3h-3zM36 27h3v3h-3zM39 27h3v3h-3zM24 30h3v3h-3zM30 30h3v3h-3zM36 30h3v3h-3zM27 33h3v3h-3zM30 33h3v3h-3zM33 33h3v3h-3z"/>
+<path fill="#fff1cf" d="M54 15h3v3h-3zM66 15h3v3h-3zM54 18h3v3h-3zM66 18h3v3h-3zM54 21h3v3h-3zM66 21h3v3h-3zM54 24h3v3h-3zM60 24h3v3h-3zM66 24h3v3h-3zM54 27h3v3h-3zM60 27h3v3h-3zM66 27h3v3h-3zM54 30h3v3h-3zM60 30h3v3h-3zM66 30h3v3h-3zM57 33h3v3h-3zM63 33h3v3h-3zM72 15h15v3h-15zM72 18h3v3h-3zM72 21h3v3h-3zM72 24h12v3h-12zM72 27h3v3h-3zM72 30h3v3h-3zM72 33h15v3h-15zM90 15h12v3h-12zM90 18h3v3h-3zM102 18h3v3h-3zM90 21h3v3h-3zM102 21h3v3h-3zM90 24h12v3h-12zM90 27h3v3h-3zM102 27h3v3h-3zM90 30h3v3h-3zM102 30h3v3h-3zM90 33h12v3h-12zM111 15h12v3h-12zM108 18h3v3h-3zM108 21h3v3h-3zM111 24h9v3h-9zM120 27h3v3h-3zM120 30h3v3h-3zM108 33h12v3h-12zM129 15h9v3h-9zM132 18h3v3h-3zM132 21h3v3h-3zM132 24h3v3h-3zM132 27h3v3h-3zM132 30h3v3h-3zM129 33h9v3h-9zM144 15h15v3h-15zM150 18h3v3h-3zM150 21h3v3h-3zM150 24h3v3h-3zM150 27h3v3h-3zM150 30h3v3h-3zM150 33h3v3h-3zM162 15h15v3h-15zM162 18h3v3h-3zM162 21h3v3h-3zM162 24h12v3h-12zM162 27h3v3h-3zM162 30h3v3h-3zM162 33h15v3h-15z"/>
+<path class="sp" style="animation-delay:-0s" fill="#fff1cf" d="M189 9h3v3h-3z"/>
+</svg>

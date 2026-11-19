@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>README preview</title>
+<style>
+  /* Mimics GitHub's profile column: ~ 896px content width. */
+  :root { --bg:#fff; --fg:#1f2328; --border:#d1d9e0; }
+  [data-theme="dark"] { --bg:#0d1117; --fg:#e6edf3; --border:#3d444d; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; }
+  .bar { padding:8px 16px; border-bottom:1px solid var(--border); display:flex; gap:12px; align-items:center; font-size:14px; }
+  .wrap { max-width:896px; margin:24px auto; padding:0 16px; box-sizing:content-box; }
+  .wrap img { max-width:100%; }
+  button { cursor:pointer; }
+  code { font-size:12px; opacity:.7; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <strong>README preview</strong>
+  <button id="theme">Toggle light / dark</button>
+  <button id="reload">Reload assets</button>
+  <code id="info"></code>
+</div>
+<div class="wrap" id="content">Loading README.md…</div>
+<script>
+  // Tiny markdown subset renderer (enough for our README): headings, images, links, html passthrough.
+  const el = document.getElementById("content");
+  const esc = s => s.replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  function render(md) {
+    md = md.replace(/<!--[\s\S]*?-->/g, "");
+    const lines = md.split(/\r?\n/), out = [];
+    for (const raw of lines) {
+      let l = raw;
+      if (/^\s*<[a-z]/i.test(l)) { out.push(l); continue; }
+      if (!l.trim()) { out.push(""); continue; }
+      l = l.replace(/\[!\[([^\]]*)\]\(([^)]*)\)\]\(([^)]*)\)/g, '<a href="$3"><img alt="$1" src="$2"></a>')
+           .replace(/!\[([^\]]*)\]\(([^)]*)\)/g, '<img alt="$1" src="$2">')
+           .replace(/\[([^\]]+)\]\(([^)]*)\)/g, '<a href="$2">$1</a>');
+      const h = l.match(/^(#{1,6})\s+(.*)/);
+      out.push(h ? `<h${h[1].length}>${h[2]}</h${h[1].length}>` : `<p>${l}</p>`);
+    }
+    return out.join("\n");
+  }
+  async function load() {
+    try {
+      const res = await fetch("README.md?" + Date.now());
+      el.innerHTML = render(await res.text());
+      const imgs = [...el.querySelectorAll("img")];
+      document.getElementById("info").textContent = imgs.length + " images";
+    } catch (e) {
+      el.innerHTML = "<p>Could not fetch README.md. Run <code>node tools/serve.mjs</code> and open http://localhost:4000/preview.html (browsers block fetch() on file://).</p>";
+    }
+  }
+  document.getElementById("theme").onclick = () => {
+    const d = document.documentElement;
+    d.dataset.theme = d.dataset.theme === "dark" ? "light" : "dark";
+  };
+  document.getElementById("reload").onclick = load;
+  load();
+</script>
+</body>
+</html>
