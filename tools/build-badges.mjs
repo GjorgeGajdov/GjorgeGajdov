@@ -88,10 +88,11 @@ function portraitRows(kind) {
 }
 function greeting(file, kind) {
   const W = 900, H = 132, u = 6;
-  const line1 = "HI THERE, I'M GJORGE!", line2 = "SENIOR SOFTWARE ENGINEER";
+  const line1 = "HI THERE, I'M GJORGE!";
   const hasIcon = kind !== "none";
-  const px1 = hasIcon ? 5 : 6, px2 = 3, tx = hasIcon ? 150 : 42, y1 = hasIcon ? 34 : 26, y2 = hasIcon ? 82 : 84;
-  const w1 = textW(line1, px1), w2 = textW(line2, px2);
+  const px1 = hasIcon ? 5 : 6;
+  const w1 = textW(line1, px1);
+  const tx = hasIcon ? 150 : Math.round((W - w1) / 2), y1 = Math.round((H - 7 * px1) / 2); // single line, centered
   const col = { K: "#120d1a", N: "#2a2f6a", L: "#9f8cff", W: "#c9bdd9", Y: "#ffd35a", C: "#fff1cf" };
   const by = {};
   if (hasIcon) portraitRows(kind).forEach((row, ry) => [...row].forEach((c, cx) => {
@@ -101,19 +102,17 @@ function greeting(file, kind) {
   const arrow = ["XXXXX", ".XXX.", "..X.."];
   const arrowPath = arrow.flatMap((r, ry) => [...r].map((c, cx) => (c === "X" ? rect(W - 54 + cx * 5, 94 + ry * 5, 5, 5) : ""))).join("");
   const extraCss = `<style>
-.t1{animation:t1 1.4s steps(21) .3s 1 both}.t2{animation:t2 1.2s steps(24) 1.8s 1 both}
-@keyframes t1{from{width:0}}@keyframes t2{from{width:0}}
+.t1{animation:t1 1.4s steps(21) .3s 1 both}
+@keyframes t1{from{width:0}}
 </style>`;
   const body = [
     frame(0, 0, W, H, u),
     hasIcon ? frame(18, 12, 108, 108, u) : "",
     iconSvg,
     `<clipPath id="c1"><rect class="t1" x="${tx}" y="0" width="${w1}" height="${H}"/></clipPath>`,
-    `<clipPath id="c2"><rect class="t2" x="${tx}" y="0" width="${w2}" height="${H}"/></clipPath>`,
     `<g clip-path="url(#c1)">${p("#000", textPath(line1, tx + 3, y1 + 3, px1), ' opacity=".4"')}${p(C.cream, textPath(line1, tx, y1, px1))}</g>`,
-    `<g clip-path="url(#c2)">${p(C.lilac, textPath(line2, tx, y2, px2))}</g>`,
     p(C.amber, arrowPath, ' class="bl"'),
   ].join("\n");
-  write(file, wrap(W, H, "Hi there, I'm Gjorge! Senior Software Engineer.", body).replace("</style>", "</style>\n" + extraCss));
+  write(file, wrap(W, H, "Hi there, I'm Gjorge!", body).replace("</style>", "</style>\n" + extraCss));
 }
 greeting("greeting.svg", "none");

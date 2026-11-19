@@ -1,4 +1,4 @@
-<p align="center"><img src="./assets/greeting.svg" alt="Hi there, I'm Gjorge! Senior Software Engineer." width="100%"></p>
+<p align="center"><img src="./assets/greeting.svg" alt="Hi there, I'm Gjorge!" width="100%"></p>
 
 <img src="./assets/room.svg" alt="Pixel-art night room: a laptop and a steaming mug on a desk under a lamp, a moonlit window, and a white dog sleeping on its bed." width="100%">
 
